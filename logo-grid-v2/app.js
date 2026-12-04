@@ -5,7 +5,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const images=await fetch('projects.json').then(r=>r.json());
   images.forEach(src=>{const img=new Image();img.src=src});
-  const palette={blue:'#94d5ec',red:'#ed1940',yellow:'#f5ce00',pink:'#f39db6',gray:'#b7b7b7'};
+  const palette={blue:'#94d5ec',red:'#ed1940',yellow:'#eaff2c',pink:'#f39db6',gray:'#b7b7b7'};
   // An invisible square lattice: all changes stay aligned to it.
   const protectedArea={x:22,y:16.3,w:8,h:3.4};
   const seeds=[];
