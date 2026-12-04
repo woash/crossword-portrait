@@ -14,7 +14,7 @@
   const protectedArea={};
   function measure(){const b=board.getBoundingClientRect();const cell=Math.min(b.width/cols,b.height/rows);board.style.setProperty('--cell',cell+'px');const logo=root.querySelector('.logo').getBoundingClientRect();Object.assign(protectedArea,{x:(logo.left-b.left-18)/cell,y:(logo.top-b.top-18)/cell,w:(logo.width+36)/cell,h:(logo.height+36)/cell})}
   measure();new ResizeObserver(measure).observe(board);
-  const tileCount=Math.max(20,Math.min(60,Math.round(bounds.width*bounds.height/19000)));
+  const tileCount=Math.max(12,Math.min(24,Math.round(bounds.width*bounds.height/42000)));
   // Distribute starts across the whole field, with new positions within each region.
   const sectors=Array.from({length:40},(_,i)=>i).sort(()=>Math.random()-.5);
   const seeds=[];
