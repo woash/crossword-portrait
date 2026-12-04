@@ -1,7 +1,6 @@
 (async()=>{
   const root=document.querySelector('.grid-work');
   const container=root.querySelector('.tiles');
-  const toggle=root.querySelector('.motion-toggle');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const images=await fetch('projects.json').then(r=>r.json());
   images.forEach(src=>{const img=new Image();img.src=src});
@@ -76,8 +75,7 @@
     }
     await sleep(300+Math.random()*900);
   }}
-  function setPaused(value){paused=value;generation++;toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');toggle.setAttribute('aria-pressed',String(paused));if(!paused){for(const t of tiles){disablePreview(t);reset(t)}active=null;revealLoop(generation);mergeLoop(generation);mergeLoop(generation,900);if(tileCount>30)mergeLoop(generation,1700)}}
-  toggle.addEventListener('click',()=>setPaused(!paused));
+  function setPaused(value){paused=value;generation++;if(!paused){for(const t of tiles){disablePreview(t);reset(t)}active=null;revealLoop(generation);mergeLoop(generation);mergeLoop(generation,900);if(tileCount>30)mergeLoop(generation,1700)}}
   reduced.addEventListener('change',e=>setPaused(e.matches));
   // Retain the Webflow cursor bridge for a future embed, without publishing V2.
   if(parent!==window){const allowed=['https://aashitaverma.webflow.io','https://www.aashitaverma.com','https://aashitaverma.com'];document.addEventListener('pointermove',e=>allowed.forEach(origin=>parent.postMessage({type:'aashita-logo:pointermove',x:e.clientX,y:e.clientY},origin)),{passive:true})}

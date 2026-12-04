@@ -11,7 +11,5 @@ html,body{margin:0;min-height:100%;background:transparent}
 .tile[data-image] img{opacity:1;transition-delay:550ms}
 .tile[data-closing] img{opacity:0;transition-delay:0ms;transition-duration:350ms}
 .tile:focus-visible,.logo:focus-visible{outline:2px solid #111;outline-offset:5px}
-.motion-toggle{position:absolute;bottom:18px;right:22px;border:0;background:transparent;color:#666;font:12px Arial,sans-serif;padding:8px;cursor:pointer;opacity:0;transition:opacity .2s}
-.grid-work:hover .motion-toggle,.motion-toggle:focus-visible{opacity:1}
-@media(max-width:600px){.board{width:92vw;height:82svh}.logo{width:72px}.grid-work{min-height:380px}.motion-toggle{bottom:12px;right:12px}}
+@media(max-width:600px){.board{width:92vw;height:82svh}.logo{width:72px}.grid-work{min-height:380px}}
 @media(prefers-reduced-motion:reduce){.tile,.tile img{transition:none!important}}
